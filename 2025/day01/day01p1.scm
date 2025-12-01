@@ -1,2 +1,8 @@
-#!/home/hugo/.guix-profile/bin/guile -s
+#!/home/hugo/.guix-profile/bin/guile \
+-e main -s
 !#
+(define (main args)
+(map (lambda (arg) (display arg) (display " "))
+(cdr args))
+(newline))
+
