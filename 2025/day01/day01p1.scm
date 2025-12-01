@@ -1,6 +1,11 @@
 #!/usr/bin/env sh
 exec guile -e main -s "$0" "$@"
 !#
+
+(use-modules (ice-9 match))
+(use-modules (ice-9 textual-ports))
+
+
 (define (main args)
   (display args)
   (newline)
@@ -18,3 +23,7 @@ exec guile -e main -s "$0" "$@"
 ;       (cdr args))
 ;
 )
+
+; Local Variables:
+; mode: Scheme
+; End:
