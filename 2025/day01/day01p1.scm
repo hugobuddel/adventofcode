@@ -11,7 +11,9 @@ exec guile -e main -s "$0" "$@"
   (display (cdr args))
   (newline)
   (display (cadr args))
-;  (call-with-input-file ())
+  (call-with-input-file (cadr args)
+    (lambda (port)
+      (display port)))
 ;  (map (lambda (arg) (display arg) (display " "))
 ;       (cdr args))
 ;
