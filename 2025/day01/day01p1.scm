@@ -1,5 +1,5 @@
-#!/home/hugo/.guix-profile/bin/guile \
--e main -s
+#!/usr/bin/env sh
+exec guile -e main -s "$0" "$@"
 !#
 (define (main args)
   (map (lambda (arg) (display arg) (display " "))
