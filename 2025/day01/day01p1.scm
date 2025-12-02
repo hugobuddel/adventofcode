@@ -25,16 +25,15 @@ count <-- [0-9]+
                  (amount (cadadr xxx)))
              (let ((amountnum (+ dial (
                                *
-                               (if (equal? dir "R") -1 1)
+                               (if (equal? dir "L") -1 1)
                                (string->number amount)))))
-               (display amountnum)
                (display "Dial moved by ")
                (display line)
                (display ", now on on ")
                (display amountnum)
                (newline)
                (newline)
-               (+ amountnum (unlock-decoy-safe port dial))
+               (+ amountnum (unlock-decoy-safe port amountnum))
                ))))))
 
 (define (main args)
