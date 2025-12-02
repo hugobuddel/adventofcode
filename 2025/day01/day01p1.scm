@@ -12,48 +12,46 @@ direction <-- [LR]
 count <-- [0-9]+
 ")
 
-(define (unlock-decoy-safe port)
+(define (unlock-decoy-safe port dial)
+  (display "Dial was on ")
+  (display dial)
+  (newline)
   (define line (get-line port))
-  (cond ((eof-object? line) 50)
+  (cond ((eof-object? line) 0)
         (else
          (let ((xxx (peg:tree (match-pattern safeline line))))
            (let (
                  (dir (cadar xxx))
                  (amount (cadadr xxx)))
-             (let ((amountnum (
+             (let ((amountnum (+ dial (
                                *
                                (if (equal? dir "R") -1 1)
-                               (string->number amount))))
-               ;; (display xxx)
-               ;; (newline)
-               ;; (display (car xxx))
-               ;; (newline)
-               ;; (display dir)
-               ;; (newline)
-               ;; (display amount)
-               ;; (newline)
+                               (string->number amount)))))
+               (display amountnum)
+               (display "Dial moved by ")
+               (display line)
+               (display ", now on on ")
                (display amountnum)
                (newline)
-               (+ amountnum (unlock-decoy-safe port))
+               (newline)
+               (+ amountnum (unlock-decoy-safe port dial))
                ))))))
 
 (define (main args)
-  (display (peg:tree (match-pattern safeline "R23")))
-
+  ;; (display (peg:tree (match-pattern safeline "R23")))
 
   (match args
     ((prog fn)
-     (display "two")
-     (newline)
      (display "Going to process ")
      (display fn)
      (display " with ")
      (display prog)
      (newline)
      (display (call-with-input-file fn
-                unlock-decoy-safe)))
+                (lambda (f)
+                (unlock-decoy-safe f 50)))))
     (x
-     (dispaly "Give filename as argument"))
+     (display "Give filename as argument"))
     (()
      (display "Cannot happen!!"))))
 
