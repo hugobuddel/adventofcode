@@ -2,7 +2,7 @@
              (srfi srfi-1))
 
 (let ((containers (list))
-      (port (open-input-file "example.txt")))
+      (port (open-input-file "input.txt")))
   (while (not (eof-object? (lookahead-char port)))
     (let ((n (string->number (get-line port))))
       (let ((count (if (assoc n containers)
