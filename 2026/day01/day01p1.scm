@@ -8,12 +8,9 @@
       (let ((count (if (assoc n containers)
                        (cdr (assoc n containers))
                        0)))
-        ;; (display n) (newline)
-        ;; (display count) (newline)
         (set! containers
-              (assoc-set! containers n (1+ count)))
-        ;; (display containers) (newline)
-        #;(newline))))
+              (assoc-set! containers n (1+ count))))))
+
   (define containers-sorted
     (sort containers (lambda (ca cb) (> (cdr ca) (cdr cb)))))
   (display containers-sorted) (newline)
