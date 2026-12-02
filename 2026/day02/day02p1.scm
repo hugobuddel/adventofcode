@@ -1,4 +1,5 @@
-(use-modules (srfi srfi-1))
+(use-modules (ice-9 textual-ports)
+             (srfi srfi-1))
 
 (define (walkin prog waypoints)
   (if (null? prog)
@@ -23,3 +24,5 @@
 (walk "roygbv")
 (walk "vbgyor")
 (walk "vvvvvv")
+(let ((port (open-input-file "input")))
+  (walk (get-line port)))
