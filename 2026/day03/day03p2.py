@@ -79,4 +79,4 @@ lines5 = """
 print(count_squares(lines5))
 
 lines1 = open("input").readlines()
-#print(count_squares(lines1))
+print(count_squares(lines1))
