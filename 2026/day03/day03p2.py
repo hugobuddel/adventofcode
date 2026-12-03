@@ -26,10 +26,10 @@ def count_squares(lines1):
         dx = tree2[0] - tree1[0]
         dy = tree2[1] - tree1[1]
         print(tree1, tree2, dx, dy)
-        if 0 < tree1[0] - dy < maxx:
-            if 0 < tree1[1] + dx < maxy:
-                if 0 < tree2[0] - dy < maxx:
-                    if 0 < tree2[1] + dx < maxy:
+        if 0 <= tree1[0] - dy < maxx:
+            if 0 <= tree1[1] + dx < maxy:
+                if 0 <= tree2[0] - dy < maxx:
+                    if 0 <= tree2[1] + dx < maxy:
                         if forest[tree1[0] - dy][tree1[1] + dx] == "#":
                             if forest[tree2[0] - dy][tree2[1] + dx] == "#":
                                 squares.add(
@@ -89,5 +89,19 @@ lines6 = """
 """.strip().split()
 print(count_squares(lines6))
 
+lines6 = """
+###
+###
+###
+""".strip().split()
+print(count_squares(lines6))
+
+
+lines6 = """
+##
+##
+""".strip().split()
+print(count_squares(lines6))
+
 lines1 = open("input").readlines()
-#print(count_squares(lines1))
+print(count_squares(lines1))
