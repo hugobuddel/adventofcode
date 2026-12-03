@@ -78,5 +78,16 @@ lines5 = """
 """.strip().split()
 print(count_squares(lines5))
 
+lines6 = """
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+""".strip().split()
+print(count_squares(lines6))
+
 lines1 = open("input").readlines()
-print(count_squares(lines1))
+#print(count_squares(lines1))
